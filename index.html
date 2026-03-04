@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Muhammad Azzam Rantisi, Team Liquid CS 1.6</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tahoma&family=Verdana&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg: #0d1117;
+      --bg2: #111820;
+      --bg3: #161e28;
+      --blue: #4a90d9;
+      --blue2: #5b9bd5;
+      --blue-dim: rgba(74,144,217,0.15);
+      --blue-border: rgba(74,144,217,0.3);
+      --white: #e8f0f8;
+      --dim: #8a9bb0;
+      --dim2: #556070;
+      --border: #1e2a36;
+      --header-bg: #0a1220;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Tahoma, Verdana, sans-serif;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .top-bar {
+      background: linear-gradient(180deg, #1a2a3a 0%, #0a1220 100%);
+      border-bottom: 2px solid var(--blue);
+      padding: 0;
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1rem;
+    }
+
+    .site-logo { display: flex; align-items: center; gap: 0.8rem; }
+
+    .logo-tl {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      font-family: Tahoma, sans-serif;
+    }
+
+    .top-nav { display: none; }
+
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 0;
+      min-height: calc(100vh - 120px);
+    }
+
+    .sidebar {
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      padding: 0;
+    }
+
+    .sidebar-section { border-bottom: 1px solid var(--border); }
+
+    .sidebar-title {
+      background: linear-gradient(180deg, #1e2e40 0%, #142030 100%);
+      border-bottom: 1px solid var(--blue-border);
+      padding: 0.5rem 0.8rem;
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue2);
+    }
+
+    .sidebar-links { padding: 0.3rem 0; }
+    .sidebar-links a {
+      display: block;
+      padding: 0.4rem 1rem;
+      color: var(--dim);
+      text-decoration: none;
+      font-size: 11px;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      transition: all 0.15s;
+    }
+    .sidebar-links a:hover {
+      background: var(--blue-dim);
+      color: var(--blue2);
+      padding-left: 1.3rem;
+    }
+
+    .player-card {
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .player-avatar {
+      width: 80px;
+      height: 80px;
+      border: 2px solid var(--blue);
+      margin: 0 auto 0.5rem;
+      background: var(--bg3);
+      overflow: hidden;
+    }
+
+    .player-nick {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    .player-role {
+      font-size: 9px;
+      color: var(--blue2);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--blue-dim);
+      border: 1px solid var(--blue-border);
+      padding: 0.2rem 0.5rem;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .player-flag { font-size: 9px; color: var(--dim); }
+
+    .stat-box { padding: 0.8rem; }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 10px;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-key { color: var(--dim); }
+    .stat-val { color: var(--blue2); font-weight: bold; }
+    .stat-val.good { color: #5dbb63; }
+    .stat-val.great { color: #f0c040; }
+
+    .main { background: var(--bg); padding: 0; }
+
+    .profile-header {
+      background: linear-gradient(135deg, #0d1825 0%, #111e2e 100%);
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+      margin: 1rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .profile-info { flex: 1; }
+
+    .profile-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+      line-height: 1.2;
+    }
+
+    .profile-realname {
+      font-size: 10px;
+      color: var(--dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .ptag {
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--blue-border);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue2);
+      background: var(--blue-dim);
+    }
+
+    .profile-desc {
+      font-size: 11px;
+      line-height: 1.7;
+      color: var(--dim);
+      margin-bottom: 0.8rem;
+    }
+    .profile-desc + .profile-desc { margin-top: 0.5rem; }
+
+    .content-section {
+      margin: 0 1rem 1rem;
+      border: 1px solid var(--border);
+    }
+
+    .cs-header {
+      background: linear-gradient(180deg, #1a2a3a 0%, #101820 100%);
+      border-bottom: 1px solid var(--blue-border);
+      padding: 0.5rem 0.8rem;
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue2);
+    }
+
+    .cs-body { padding: 0.8rem; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 0.7rem;
+      text-align: center;
+      transition: border-color 0.15s;
+    }
+    .stat-card:hover { border-color: var(--blue-border); }
+
+    .sc-val {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--blue2);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .sc-val.great { color: #f0c040; }
+    .sc-val.good { color: #5dbb63; }
+
+    .sc-label {
+      font-size: 9px;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+    .exp-item {
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.15s;
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-item:hover { background: var(--blue-dim); }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-title { font-size: 11px; font-weight: bold; color: var(--white); }
+    .exp-date { font-size: 9px; color: var(--dim2); white-space: nowrap; }
+    .exp-org { font-size: 10px; color: var(--blue2); margin-bottom: 0.3rem; }
+    .exp-desc { font-size: 10px; color: var(--dim); line-height: 1.6; }
+
+    .comp-item {
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.15s;
+    }
+    .comp-item:last-child { border-bottom: none; }
+    .comp-item:hover { background: var(--blue-dim); }
+
+    .comp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.2rem;
+    }
+
+    .comp-name { font-size: 11px; font-weight: bold; color: var(--white); }
+
+    .comp-award {
+      font-size: 9px;
+      padding: 0.15rem 0.5rem;
+      background: rgba(240,192,64,0.15);
+      border: 1px solid rgba(240,192,64,0.3);
+      color: #f0c040;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .comp-detail { font-size: 10px; color: var(--dim); line-height: 1.6; }
+
+    .edu-list { display: flex; flex-direction: column; gap: 0; }
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .edu-item:last-child { border-bottom: none; }
+    .edu-item:hover { background: var(--blue-dim); }
+    .edu-school { font-size: 11px; color: var(--white); font-weight: bold; }
+    .edu-loc { font-size: 10px; color: var(--dim); margin-top: 0.1rem; }
+    .edu-level {
+      font-size: 9px;
+      color: var(--blue2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--blue-dim);
+      border: 1px solid var(--blue-border);
+      padding: 0.15rem 0.5rem;
+      white-space: nowrap;
+    }
+
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.8rem 1rem;
+      border-top: 2px solid var(--blue);
+      background: var(--header-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ft-l { font-size: 9px; color: var(--dim2); }
+    .ft-r { font-size: 9px; color: var(--dim2); }
+
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="site-logo">
+        <div class="logo-tl">Team Liquid</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrapper">
+
+    <div class="sidebar">
+
+      <div class="player-card">
+        <div class="player-avatar"><img src="https://image2url.com/r2/default/images/1772605049588-2a97dcac-9b83-45bb-8b11-4e2872f7b998.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top;" alt="azzamrnts"/></div>
+        <div class="player-nick">azzamrnts</div>
+        <div class="player-role">Entry Fragger</div>
+        <div class="player-flag">🇮🇩 Indonesia</div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Quick Stats</div>
+        <div class="stat-box">
+          <div class="stat-row">
+            <span class="stat-key">K/D Ratio</span>
+            <span class="stat-val great">1.91</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">HS Rate</span>
+            <span class="stat-val great">62%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Win Rate</span>
+            <span class="stat-val good">58%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Avg. Rating</span>
+            <span class="stat-val great">1.34</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Role</span>
+            <span class="stat-val">Entry</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Navigation</div>
+        <div class="sidebar-links">
+          <a href="#profil">Player Profile</a>
+          <a href="#stats">Career Stats</a>
+          <a href="#organisasi">Organization</a>
+          <a href="#klub">Club Experience</a>
+          <a href="#kepanitiaan">Committee</a>
+          <a href="#pendidikan">Education</a>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Server Status</div>
+        <div class="stat-box">
+          <div class="stat-row">
+            <span class="stat-key" style="color:#4a90d9">CS 1.6 Public</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Players:</span>
+            <span class="stat-val">24/32</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key" style="color:#4a90d9">TF2 Payload</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">Players:</span>
+            <span class="stat-val">18/24</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="main">
+
+      <div id="profil" class="profile-header reveal">
+        <img src="https://image2url.com/r2/default/images/1772605049588-2a97dcac-9b83-45bb-8b11-4e2872f7b998.jpg" alt="azzamrnts" style="width:100px;height:100px;object-fit:cover;object-position:top;border:2px solid var(--blue);flex-shrink:0;"/>
+        <div class="profile-info">
+          <div class="profile-name">Muhammad Azzam Rantisi</div>
+          <div class="profile-realname">Nickname: azzamrnts &nbsp;|&nbsp; Role: Entry Fragger &nbsp;|&nbsp; Team Liquid CS 1.6 Division</div>
+          <div class="profile-tags">
+            <span class="ptag">Entry Fragger</span>
+            <span class="ptag">Indonesia</span>
+            <span class="ptag">Active</span>
+            <span class="ptag">BEM Staff</span>
+          </div>
+          <p class="profile-desc">
+            azzamrnts plays entry fragger the way it was meant to be played — no hesitation, no second-guessing. He is the first man through the door every round, absorbing information and trading kills so his teammates can follow up clean. His headshot rate is among the highest on the roster, and his aggression is not reckless but calculated, shaped by hours of reading angles and timing pushes to the second. When the round is on the line and someone needs to open the site, azzamrnts is already moving.
+          </p>
+          <p class="profile-desc">
+            Outside of Counter-Strike, Azzam is a high school student at SMAIT Assyifa Boarding School, where he has been active across multiple organizations including BEM, Pasukan Pramuka, Kemwil, and DAIDA Jawa Barat. He has experience in event organizing and committee work, having led divisions and contributed to school events. He also plays futsal competitively, having taken first place at Edufest.
+          </p>
+        </div>
+      </div>
+
+      <div id="stats" class="content-section reveal">
+        <div class="cs-header">Career Statistics, CS 1.6</div>
+        <div class="cs-body">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="sc-val great">1.91</div>
+              <div class="sc-label">K/D Ratio</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val great">62%</div>
+              <div class="sc-label">Headshot Rate</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val good">58%</div>
+              <div class="sc-label">Win Rate</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val great">1.34</div>
+              <div class="sc-label">Avg. Rating</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val">91.2</div>
+              <div class="sc-label">Avg. ADR</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val good">54%</div>
+              <div class="sc-label">Clutch Rate</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val">1.8</div>
+              <div class="sc-label">Avg. Assists</div>
+            </div>
+            <div class="stat-card">
+              <div class="sc-val good">78%</div>
+              <div class="sc-label">Entry Success</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="organisasi" class="content-section reveal">
+        <div class="cs-header">Organization Experience</div>
+        <div class="cs-body" style="padding:0">
+          <div class="exp-list">
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Staff BEM</div>
+                <div class="exp-date">2024, 2025</div>
+              </div>
+              <div class="exp-org">Badan Eksekutif Mahasiswa, SMAIT Assyifa Boarding School</div>
+              <div class="exp-desc">Served as staff member of the student executive board, contributing to organizational programs and school activities.</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Anggota BEM</div>
+                <div class="exp-date">2025, 2026</div>
+              </div>
+              <div class="exp-org">Badan Eksekutif Mahasiswa, SMAIT Assyifa Boarding School</div>
+              <div class="exp-desc">Active member of the student executive board, supporting organizational initiatives and school community programs.</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Pasukan Pramuka</div>
+              </div>
+              <div class="exp-org">SMAIT Assyifa Boarding School</div>
+              <div class="exp-desc">Active member of the scout unit, participating in discipline-based programs and team activities.</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Kemwil</div>
+              </div>
+              <div class="exp-org">SMAIT Assyifa Boarding School</div>
+              <div class="exp-desc">Member of Kemwil, contributing to regional-level student organizational activities.</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">DAIDA Jawa Barat</div>
+              </div>
+              <div class="exp-org">Jawa Barat Regional</div>
+              <div class="exp-desc">Active participant in DAIDA Jawa Barat regional student programs and activities.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="klub" class="content-section reveal">
+        <div class="cs-header">Club Experience</div>
+        <div class="cs-body" style="padding:0">
+          <div class="exp-list">
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Kickboxing</div>
+                <div class="exp-date">2025</div>
+              </div>
+              <div class="exp-org">SMAIT Assyifa Boarding School</div>
+              <div class="exp-desc">Trained in striking techniques, sparring, and physical conditioning through regular practice sessions.</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Football Club — Comossus</div>
+                <div class="exp-date">2025</div>
+              </div>
+              <div class="exp-org">Comossus FC</div>
+              <div class="exp-desc">Member of the Comossus football club, competing in matches and developing teamwork and athletic performance on the field.</div>
+            </div>
+            <div class="exp-item">
+              <div class="exp-top">
+                <div class="exp-title">Paskibra</div>
+              </div>
+              <div class="exp-org">SMAIT Assyifa Boarding School</div>
+              <div class="exp-desc">Member of the flag ceremony squad, participating in national day events and discipline-based drills.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="kepanitiaan" class="content-section reveal">
+        <div class="cs-header">Committee Experience</div>
+        <div class="cs-body" style="padding:0">
+          <div class="comp-item">
+            <div class="comp-top">
+              <div class="comp-name">Kepala Divisi Asfera</div>
+            </div>
+            <div class="comp-detail">Served as Division Head of Asfera, leading the division's operations and coordinating team members to deliver on organizational objectives.</div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-top">
+              <div class="comp-name">Got Talent & School Events Committee</div>
+            </div>
+            <div class="comp-detail">Contributed to organizing Got Talent and various other school events, handling event logistics, coordination, and execution.</div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-top">
+              <div class="comp-name">Futsal Edufest</div>
+              <div class="comp-award">1st Place</div>
+            </div>
+            <div class="comp-detail">Competed in the Edufest futsal tournament and won first place.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pendidikan" class="content-section reveal">
+        <div class="cs-header">Education</div>
+        <div class="cs-body" style="padding:0">
+          <div class="edu-list">
+            <div class="edu-item">
+              <div>
+                <div class="edu-school">SMAIT Assyifa Boarding School</div>
+                <div class="edu-loc">Subang, Indonesia</div>
+              </div>
+              <div class="edu-level">High School</div>
+            </div>
+            <div class="edu-item">
+              <div>
+                <div class="edu-school">Assyifa Boarding School</div>
+                <div class="edu-loc">Indonesia</div>
+              </div>
+              <div class="edu-level">Middle School</div>
+            </div>
+            <div class="edu-item">
+              <div>
+                <div class="edu-school">Thoriq Bin Ziyad</div>
+                <div class="edu-loc">Indonesia</div>
+              </div>
+              <div class="edu-level">Elementary</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="ft-l">© 2008 Team Liquid CS 1.6 Division. All rights reserved. Powered by vBulletin.</div>
+    <div class="ft-r">azzamrnts, Entry Fragger, teamliquid.net</div>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>
